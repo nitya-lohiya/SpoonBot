@@ -2,19 +2,28 @@
 import streamlit as st
 import google.generativeai as genai
 import requests
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 st.markdown("# 🥗 SpoonBot : Allergy-Friendly Recipe Finder")
 st.sidebar.markdown("### Your one place for customized, allergy-friendly recipes.")
 st.sidebar.info("Ask me anything about recipes, cooking tips, and ingredient substitutions!")
 
 #Configuring Google API Key
-key = "AIzaSyBtEPM4Bl0tioif-MtoP5ZoIc3FXt9jkn0"
-GOOGLE_API_KEY = key
+GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')
+if not GOOGLE_API_KEY:
+    st.error("Google API key not found. Please set GOOGLE_API_KEY in your .env file.")
+    st.stop()
 genai.configure(api_key=GOOGLE_API_KEY)
 
 # Configuring Spoonacular API Key
-spoon_key = "76d7e287cfcd46a98e48a2833fe8fe34"
-SPOONACULAR_API_KEY = spoon_key
+SPOONACULAR_API_KEY = os.getenv('SPOONACULAR_API_KEY')
+if not SPOONACULAR_API_KEY:
+    st.error("Spoonacular API key not found. Please set SPOONACULAR_API_KEY in your .env file.")
+    st.stop()
 
 #Initializing Generative AI Model
 geminiModel=genai.GenerativeModel("gemini-2.5-flash") 
